@@ -85,7 +85,10 @@ export const projectMeta: ProjectMeta[] = [
     start: "2022-10",
     end: "2024-08",
     stack: ["Angular 8 · 11 · 18", "TypeScript", "RxJS", "PrimeNG", "Chart.js"],
-    links: [{ kind: "live", href: "https://portal.etolv.net/newportal/login" }],
+    links: [
+      { kind: "live", href: "https://portal.etolv.net/newportal/login" },
+      { kind: "site", href: "https://etolv.com/" },
+    ],
   },
   {
     slug: "film-sa-red-sea",
