@@ -11,7 +11,6 @@ export const projectMeta: ProjectMeta[] = [
     stack: ["Angular 22", "Nx", "Zoneless + OnPush", "Signal Forms", "TypeScript 6", "Stripe", "Playwright"],
     links: [
       { kind: "suite", href: "https://360-technologies.com/en/" },
-      { kind: "live", href: "https://client.comply360.io/auth/sign-in" },
       { kind: "site", href: "https://comply360.io/en" },
     ],
     parts: [
@@ -21,7 +20,6 @@ export const projectMeta: ProjectMeta[] = [
         contribution: "core",
         links: [
           { kind: "site", href: "https://comply360.io/en" },
-          { kind: "live", href: "https://client.comply360.io/auth/sign-in" },
         ],
       },
       {
