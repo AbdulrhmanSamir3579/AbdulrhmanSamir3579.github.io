@@ -32,11 +32,11 @@ const EPATH_LIST_AR = [{ click: 'text="القائمة"' }, { wait: 1500 }];
  */
 export const targets = [
   // ── Comply360 & the 360 suite (public pages only) ─────────────────────────
-  { id: "comply-home", slug: "comply360", part: "comply360", url: "https://comply360.tech/", devices: ["desktop", "mobile"] },
-  { id: "comply-capabilities", slug: "comply360", part: "comply360", url: "https://comply360.tech/", scrollTo: 1 },
-  { id: "comply-pricing", slug: "comply360", part: "comply360", url: "https://comply360.tech/pricing" },
-  { id: "comply-about", slug: "comply360", part: "comply360", url: "https://comply360.tech/about-us" },
-  { id: "comply-signin", slug: "comply360", part: "comply360", url: "https://client.comply360.tech/auth/sign-in" },
+  { id: "comply-home", slug: "comply360", part: "comply360", url: "https://comply360.io/en/", devices: ["desktop", "mobile"] },
+  { id: "comply-capabilities", slug: "comply360", part: "comply360", url: "https://comply360.io/en/", scrollTo: 1 },
+  { id: "comply-pricing", slug: "comply360", part: "comply360", url: "https://comply360.io/en/pricing" },
+  { id: "comply-about", slug: "comply360", part: "comply360", url: "https://comply360.io/en/about-us" },
+  { id: "comply-signin", slug: "comply360", part: "comply360", url: "https://client.comply360.io/auth/sign-in" },
 
   { id: "eco-home", slug: "comply360", part: "360-technologies", url: "https://360-technologies.com/en/", devices: ["desktop", "mobile"] },
   { id: "eco-ar", slug: "comply360", part: "360-technologies", url: "https://360-technologies.com/ar/", scrollTo: 1.1 },
