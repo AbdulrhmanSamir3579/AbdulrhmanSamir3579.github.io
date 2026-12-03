@@ -222,7 +222,8 @@ export const en = {
       ],
       outcome: "One codebase, one design language and one flow engine behind every product in the suite. New workflows ship as configuration, and every app shares the same access, error-handling and i18n standards.",
       partCopy: {
-        comply360: { summary: "Compliance intelligence for market entry: jurisdiction mapping, licensing, legal structure and tax requirements, guided by the flow engine." },
+        comply360: { summary: "Compliance intelligence for market entry: jurisdiction mapping, licensing, legal structure and tax requirements, guided by the flow engine. I also rebuilt its public website for the new design." },
+        expand360: { summary: "Market entry into Egypt: company-incorporation steps, fee estimates, payments and progress tracking for clients, with an admin side for laws, fees, licences and providers." },
         "360-technologies": { summary: "The umbrella site for the ecosystem — expansion, compliance and intelligence for multinationals, investment groups and government-linked entities. I built and deployed it solo." },
         signals360: { summary: "Economic intelligence for Egypt: new-company signals, sector performance, regional indicators and investment opportunities. I extended its chart builder." },
         "belvro-wealth": { summary: "Arabic-first financial advisory platform. I scaffolded its Nx workspace and set up its deploy pipelines; most feature screens were built by a teammate." },
