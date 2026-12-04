@@ -29,7 +29,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import ffmpegPath from "ffmpeg-static";
-import { targets, videos } from "./targets.mjs";
+import { retired, targets, videos } from "./targets.mjs";
 
 const run = promisify(execFile);
 
@@ -40,6 +40,9 @@ const tmpManifest = path.join(tmpDir, "manifest.json");
 const publicDir = path.join(repo, "web/public/portfolio");
 const manifestPath = path.join(repo, "web/src/content/media.generated.json");
 
+/** SkyApps hosts answer 406 to HeadlessChrome: desktop contexts send a normal Chrome user agent. */
+const CHROME_UA =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36";
 const IPHONE_UA =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
 
@@ -47,7 +50,12 @@ const devices = {
   desktop: {
     viewport: { width: 1440, height: 900 },
     deviceScaleFactor: 2,
+    userAgent: CHROME_UA,
     outWidth: 1600,
+    /** full-page captures: whole page at this width, plus an 800px preview */
+    fullWidth: 1440,
+    previewWidth: 800,
+    thumb: { width: 480, height: 300 },
   },
   mobile: {
     viewport: { width: 390, height: 844 },
@@ -56,6 +64,8 @@ const devices = {
     hasTouch: true,
     userAgent: IPHONE_UA,
     outWidth: 780,
+    fullWidth: 780,
+    thumb: { width: 240, height: 440 },
   },
 };
 
@@ -298,14 +308,124 @@ const targetsAuthSelectors = {
 };
 
 /** Apps that keep the theme in localStorage instead of following prefers-color-scheme. */
-async function applyTheme(context, authKind, scheme) {
+async function applyTheme(context, authKind, scheme, themeKey) {
   const keys = { epath: "theme", etolv: "portal-theme-mode" };
-  if (keys[authKind]) {
-    await context.addInitScript(
-      ([k, v]) => localStorage.setItem(k, v),
-      [keys[authKind], scheme],
+  const key = themeKey ?? keys[authKind];
+  if (key) {
+    await context.addInitScript(([k, v]) => localStorage.setItem(k, v), [
+      key,
+      scheme,
+    ]);
+  }
+}
+
+// ── full-page capture ──────────────────────────────────────────────────────
+/** Chromium can't paint one texture taller than ~16k device px, so tall pages are shot in clips and stitched. */
+const CHUNK = 3000;
+/** WebP's hard limit per side. */
+const WEBP_MAX = 16383;
+/** Stop at absurd heights (infinite feeds); real pages here are 3–20k CSS px. */
+const MAX_PAGE_HEIGHT = 30_000;
+
+/**
+ * Scroll reveals that hide again once off-screen (framer-motion `whileInView` without `once`) would leave the
+ * clipped chunks blank. Targets with `forceReveal` pin those elements (inline opacity 0 plus a translate) visible.
+ */
+const FORCE_REVEAL_CSS = `[style*="opacity:0"][style*="translate"], [style*="opacity: 0"][style*="translate"] {
+  opacity: 1 !important; transform: none !important; filter: none !important;
+}`;
+
+async function fullPageShot(page, { forceReveal = false } = {}) {
+  // Walk down so lazy images and scroll-triggered sections render, then return to the top.
+  const first = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < first; y += 400) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await sleep(220);
+  }
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await sleep(900);
+  const imagesDone = () =>
+    page
+      .waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 15_000 })
+      .catch(() => {});
+  await imagesDone();
+  // An image that failed under load (flaky CDN) gets one more try before the shot.
+  const retried = await page.evaluate(() => {
+    let n = 0;
+    for (const img of document.images) {
+      if (img.complete && img.naturalWidth === 0 && (img.currentSrc || img.src)) {
+        img.loading = "eager";
+        if (img.srcset) img.srcset = img.srcset;
+        img.src = img.src;
+        n++;
+      }
+    }
+    return n;
+  });
+  if (retried) await imagesDone();
+  await page.evaluate(() => window.scrollTo(0, 0));
+  if (forceReveal) await page.addStyleTag({ content: FORCE_REVEAL_CSS });
+  await settle(page, 1200);
+  const { width, height } = await page.evaluate(() => ({
+    width: document.documentElement.clientWidth,
+    height: Math.max(
+      document.documentElement.scrollHeight,
+      document.body?.scrollHeight ?? 0,
+    ),
+  }));
+  const total = Math.min(height, MAX_PAGE_HEIGHT);
+  const parts = [];
+  for (let y = 0; y < total; y += CHUNK) {
+    parts.push(
+      await page.screenshot({
+        type: "png",
+        fullPage: true,
+        clip: { x: 0, y, width, height: Math.min(CHUNK, total - y) },
+        animations: "disabled",
+        caret: "hide",
+      }),
     );
   }
+  if (parts.length === 1) return parts[0];
+  const metas = await Promise.all(parts.map((p) => sharp(p).metadata()));
+  let top = 0;
+  const composites = parts.map((input, i) => {
+    const c = { input, left: 0, top };
+    top += metas[i].height;
+    return c;
+  });
+  return sharp({
+    create: { width: metas[0].width, height: top, channels: 3, background: "#ffffff" },
+    limitInputPixels: false,
+  })
+    .composite(composites)
+    .png()
+    .toBuffer();
+}
+
+/** Whole page (width capped so the height stays under WebP's limit), an optional preview, and a top-crop thumb. */
+async function encodeFull(png, outFile, dev) {
+  await fs.mkdir(path.dirname(outFile), { recursive: true });
+  const src = () => sharp(png, { limitInputPixels: false });
+  const meta = await src().metadata();
+  const fit = (w) => Math.min(w, Math.floor((WEBP_MAX * meta.width) / meta.height));
+  const info = await src()
+    .resize({ width: fit(dev.fullWidth), withoutEnlargement: true })
+    .webp({ quality: 72, effort: 6 })
+    .toFile(outFile);
+  let preview;
+  if (dev.previewWidth) {
+    preview = outFile.replace(/\.webp$/, "-preview.webp");
+    await src()
+      .resize({ width: fit(dev.previewWidth), withoutEnlargement: true })
+      .webp({ quality: 60, effort: 6 })
+      .toFile(preview);
+  }
+  await src()
+    .resize({ ...dev.thumb, fit: "cover", position: "top" })
+    .webp({ quality: 70 })
+    .toFile(outFile.replace(/\.webp$/, "-thumb.webp"));
+  return { width: info.width, height: info.height, preview: Boolean(preview) };
 }
 
 // ── encode ─────────────────────────────────────────────────────────────────
@@ -323,45 +443,64 @@ async function encode(png, outFile, outWidth) {
 
 // ── capture ────────────────────────────────────────────────────────────────
 async function capture() {
+  // --full: only the public full-page targets (no logins, no local builds).
   const selected = targets.filter(
-    (t) => !only || only.includes(t.id) || only.includes(t.slug),
+    (t) =>
+      (!flag("full") || t.fullPage) &&
+      (!only ||
+      only.includes(t.id) ||
+      only.includes(t.slug) ||
+      (t.part && only.includes(t.part))),
   );
   if (!selected.length) throw new Error("No targets matched --only");
   const manifest = await readJson(tmpManifest, {});
   const browser = await chromium.launch({ headless: !flag("headed") });
 
   try {
-    // One context per (device, scheme, auth) so logins happen once.
+    // One context per (device, scheme, auth, storage, mode) so logins happen once.
     const groups = new Map();
     for (const t of selected) {
+      if (t.fullPage && t.blur) throw new Error(`${t.id}: blur is not supported on full-page shots`);
       for (const device of t.devices ?? ["desktop"]) {
         if (deviceFilter && device !== deviceFilter) continue;
         for (const scheme of t.schemes ?? ["light"]) {
-          const key = `${device}|${scheme}|${t.auth ?? ""}|${JSON.stringify(t.storage ?? {})}`;
+          const key = `${device}|${scheme}|${t.auth ?? ""}|${JSON.stringify(t.storage ?? {})}|${t.fullPage ? "full" : ""}|${t.themeKey ?? ""}`;
           if (!groups.has(key))
-            groups.set(key, { device, scheme, auth: t.auth, storage: t.storage, items: [] });
+            groups.set(key, {
+              device,
+              scheme,
+              auth: t.auth,
+              storage: t.storage,
+              fullPage: Boolean(t.fullPage),
+              themeKey: t.themeKey,
+              items: [],
+            });
           groups.get(key).items.push(t);
         }
       }
     }
 
     for (const g of groups.values()) {
-      const { outWidth, ...ctxOpts } = devices[g.device];
+      const { outWidth, fullWidth, previewWidth, thumb, ...ctxOpts } = devices[g.device];
+      const dev = { outWidth, fullWidth, previewWidth, thumb };
       const context = await browser.newContext({
         ...ctxOpts,
+        // Full pages are stitched at 2x on both devices (3x mobile pages get too tall to encode).
+        ...(g.fullPage ? { deviceScaleFactor: 2 } : {}),
         colorScheme: g.scheme,
         reducedMotion: "reduce",
         locale: "en-US",
       });
-      await applyTheme(context, g.auth, g.scheme);
+      await applyTheme(context, g.auth, g.scheme, g.themeKey);
       // Per-target localStorage (e.g. ePath language) — set before any page script runs.
       if (g.storage) await context.addInitScript((kv) => { for (const [k, v] of Object.entries(kv)) localStorage.setItem(k, v); }, g.storage);
       const page = await context.newPage();
       try {
         if (g.auth) await auth[g.auth](page);
-        for (const t of g.items) {
+        // Public sites time out now and then: one retry per shot.
+        for (const t of g.items) for (let attempt = 1; attempt <= 2; attempt++) {
           const id = `${t.id}-${g.device}-${g.scheme}`;
-          process.stdout.write(`• ${id} … `);
+          process.stdout.write(`• ${id}${attempt > 1 ? " (retry)" : ""} … `);
           try {
             await page.goto(t.url, { waitUntil: "load", timeout: 45_000 });
             await settle(page, t.settle);
@@ -370,20 +509,29 @@ async function capture() {
             await dismiss(page, t.dismiss);
             if (t.hideCss) await page.addStyleTag({ content: t.hideCss });
             await runSteps(page, t.steps);
-            await scrollViewports(page, t.scrollTo ?? 0);
-            const raw = await page.screenshot({
-              type: "png",
-              animations: "disabled",
-              caret: "hide",
-            });
-            const png = await blurRegions(
-              page,
-              raw,
-              t.blur,
-              ctxOpts.deviceScaleFactor,
-            );
             const file = path.join(tmpDir, t.slug, `${id}.webp`);
-            const { width, height } = await encode(png, file, outWidth);
+            let width, height, preview;
+            if (t.fullPage) {
+              ({ width, height, preview } = await encodeFull(
+                await fullPageShot(page, t),
+                file,
+                dev,
+              ));
+            } else {
+              await scrollViewports(page, t.scrollTo ?? 0);
+              const raw = await page.screenshot({
+                type: "png",
+                animations: "disabled",
+                caret: "hide",
+              });
+              const png = await blurRegions(
+                page,
+                raw,
+                t.blur,
+                ctxOpts.deviceScaleFactor,
+              );
+              ({ width, height } = await encode(png, file, outWidth));
+            }
             const entry = {
               id,
               src: `/portfolio/${t.slug}/${id}.webp`,
@@ -392,35 +540,35 @@ async function capture() {
               device: g.device,
               scheme: g.scheme,
               ...(t.part ? { part: t.part } : {}),
+              ...(t.page ? { page: t.page } : {}),
+              ...(t.lang ? { lang: t.lang } : {}),
+              ...(t.fullPage ? { fullPage: true } : {}),
               host: hostOf(t.url),
               thumb: `/portfolio/${t.slug}/${id}-thumb.webp`,
+              ...(preview ? { preview: `/portfolio/${t.slug}/${id}-preview.webp` } : {}),
             };
             const list = (manifest[t.slug] ??= []);
             const i = list.findIndex((m) => m.id === id);
             if (i >= 0) list[i] = entry;
             else list.push(entry);
             console.log(`${width}×${height}`);
+            break;
           } catch (err) {
             console.log(`FAILED: ${err.message.split("\n")[0]}`);
           }
         }
       } finally {
         await context.close();
+        // Save after every context so an interrupted run keeps what it captured.
+        await fs.mkdir(tmpDir, { recursive: true });
+        await fs.writeFile(tmpManifest, JSON.stringify(manifest, null, 2) + "\n");
       }
     }
   } finally {
     await browser.close();
   }
 
-  // Keep targets.mjs order inside each slug.
-  const order = new Map(targets.map((t, i) => [t.id, i]));
-  for (const list of Object.values(manifest)) {
-    list.sort(
-      (a, b) =>
-        (order.get(baseId(a.id)) ?? 999) - (order.get(baseId(b.id)) ?? 999) ||
-        a.id.localeCompare(b.id),
-    );
-  }
+  for (const list of Object.values(manifest)) sortEntries(list);
   await fs.mkdir(tmpDir, { recursive: true });
   await fs.writeFile(tmpManifest, JSON.stringify(manifest, null, 2) + "\n");
   console.log(
@@ -429,6 +577,31 @@ async function capture() {
 }
 
 const baseId = (id) => id.replace(/-(desktop|mobile)-(light|dark)$/, "");
+
+/** targets.mjs order inside each slug; stills first, videos last (the first desktop still is the cover). */
+const order = new Map([...targets, ...videos].map((t, i) => [t.id, i]));
+const variantRank = (id) =>
+  ["desktop-light", "desktop-dark", "mobile-light", "mobile-dark"].findIndex((v) => id.endsWith(v));
+function sortEntries(list) {
+  list.sort(
+    (a, b) =>
+      Number(a.type === "video") - Number(b.type === "video") ||
+      (order.get(baseId(a.id)) ?? 999) - (order.get(baseId(b.id)) ?? 999) ||
+      variantRank(a.id) - variantRank(b.id) ||
+      a.id.localeCompare(b.id),
+  );
+  return list;
+}
+
+/** Fill `page` / `lang` from targets.mjs on entries published before those fields existed. */
+function annotate(m) {
+  const t = order.has(baseId(m.id))
+    ? [...targets, ...videos].find((x) => x.id === baseId(m.id))
+    : undefined;
+  const page = m.page ?? t?.page ?? (m.type === "video" ? "tour" : undefined);
+  const lang = m.lang ?? t?.lang;
+  return { ...m, ...(page ? { page } : {}), ...(lang ? { lang } : {}) };
+}
 
 /** Address shown in the gallery's browser bar; local builds get a neutral label. */
 const hostOf = (url) => {
@@ -632,33 +805,58 @@ figcaption{padding:8px 12px;color:#9aa3b2;font-size:12px}</style>${rows.join("\n
   console.log(out);
 }
 
+/**
+ * Merges approved shots into the live manifest: same id replaces, new ids are added, everything else
+ * (shots of hosts that are down, logged-in captures) stays. `retired` ids and files nothing references are removed.
+ */
 async function publish() {
   const tmp = await readJson(tmpManifest, {});
   const live = await readJson(manifestPath, {});
-  for (const [slug, list] of Object.entries(tmp)) {
-    const approved = list.filter(
+  for (const slug of new Set([...Object.keys(live), ...Object.keys(tmp)])) {
+    const approved = (tmp[slug] ?? []).filter(
       (m) =>
         !only ||
         only.includes(m.id) ||
         only.includes(baseId(m.id)) ||
-        only.includes(slug),
+        only.includes(slug) ||
+        (m.part && only.includes(m.part)),
     );
-    if (!approved.length) continue;
     const dest = path.join(publicDir, slug);
     await fs.mkdir(dest, { recursive: true });
     for (const m of approved) {
       const files = [
         `${m.id}.webp`,
         `${m.id}-thumb.webp`,
+        ...(m.preview ? [`${m.id}-preview.webp`] : []),
         ...(m.type === "video" ? [`${m.id}.mp4`] : []),
       ];
       for (const f of files)
         await fs.copyFile(path.join(tmpDir, slug, f), path.join(dest, f));
     }
-    // Stills first, videos last: the first desktop still is the cover, and a video's poster repeats a still.
-    approved.sort((a, b) => Number(a.type === "video") - Number(b.type === "video"));
-    live[slug] = approved;
-    console.log(`${slug}: ${approved.length} shots`);
+    const merged = new Map(
+      (live[slug] ?? [])
+        .filter((m) => !retired.includes(baseId(m.id)))
+        .map((m) => [m.id, m]),
+    );
+    for (const m of approved) merged.set(m.id, m);
+    live[slug] = sortEntries([...merged.values()].map(annotate));
+
+    // Remove files no entry points at any more (retired or renamed shots).
+    const keep = new Set(
+      live[slug].flatMap((m) =>
+        [m.src, m.thumb, m.poster, m.preview].filter(Boolean).map((s) => path.basename(s)),
+      ),
+    );
+    const removed = [];
+    for (const f of await fs.readdir(dest)) {
+      if (!keep.has(f)) {
+        await fs.rm(path.join(dest, f));
+        removed.push(f);
+      }
+    }
+    console.log(
+      `${slug}: ${live[slug].length} shots (${approved.length} published${removed.length ? `, ${removed.length} old files removed` : ""})`,
+    );
   }
   await fs.writeFile(manifestPath, JSON.stringify(live, null, 2) + "\n");
 }
@@ -707,7 +905,7 @@ async function selfCheck() {
   try {
     for (const device of ["desktop", "mobile"]) {
       for (const scheme of ["dark", "light"]) {
-        const { outWidth, ...ctxOpts } = devices[device];
+        const { outWidth, fullWidth, previewWidth, thumb, ...ctxOpts } = devices[device];
         const context = await browser.newContext({
           ...ctxOpts,
           deviceScaleFactor: 1,

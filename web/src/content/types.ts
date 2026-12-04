@@ -20,6 +20,79 @@ export type ProjectLink = { kind: LinkKind; href: string };
 
 export type ProjectBadge = "private" | "contribution";
 
+/** Page keys used by `tools/screenshots/targets.mjs`; labels live in `ui.gallery.pages`. */
+export type PageKey =
+  | "home"
+  | "about"
+  | "product"
+  | "how-it-works"
+  | "incorporation"
+  | "compliance-navigator"
+  | "governance"
+  | "agreements"
+  | "locations-assets"
+  | "licenses-permits"
+  | "obligations-deadlines"
+  | "case-management"
+  | "tax-compliance"
+  | "documents-evidence"
+  | "workforce-compliance"
+  | "law-firm"
+  | "retail"
+  | "business"
+  | "venture-capital"
+  | "service-providers"
+  | "pricing"
+  | "contact"
+  | "services"
+  | "company-setup"
+  | "packages"
+  | "process"
+  | "visa"
+  | "sectors"
+  | "why-egypt"
+  | "investment-advisory"
+  | "market-research"
+  | "financial-education"
+  | "solutions"
+  | "partners"
+  | "sign-in"
+  | "dashboard"
+  | "journals"
+  | "approvals"
+  | "trial-balance"
+  | "chart-of-accounts"
+  | "purchase-orders"
+  | "stock-movements"
+  | "schedule"
+  | "students"
+  | "question-bank"
+  | "payments"
+  | "honor-board"
+  | "groups"
+  | "public-page"
+  | "partnerships"
+  | "partner-details"
+  | "group-ceo"
+  | "cfo"
+  | "cfo-balances"
+  | "pmo"
+  | "executive"
+  | "demographics"
+  | "quick-access"
+  | "statistics"
+  | "hrm"
+  | "trio-travel"
+  | "hospitality"
+  | "excursiondesk"
+  | "dispatch"
+  | "gfactory"
+  | "chatbot"
+  | "crm"
+  | "jirans"
+  | "clients"
+  | "tour";
+
 export type MediaAsset = {
   id: string;
   /** default "image"; videos are MP4 with a WebP poster */
@@ -32,6 +105,14 @@ export type MediaAsset = {
   scheme: "light" | "dark";
   /** Comply360 suite: which part the shot belongs to */
   part?: string;
+  /** Which page of the site; every device / theme / language variant of a page shares it */
+  page?: string;
+  /** Language of the captured page, when the site has both */
+  lang?: "en" | "ar";
+  /** The whole scrollable page, not just the first screen */
+  fullPage?: boolean;
+  /** ~800px-wide copy of a full-page desktop shot (cards, the gallery stage on small screens) */
+  preview?: string;
   /** Address shown in the gallery's browser bar ("local build" for local captures) */
   host?: string;
   thumb?: string;
@@ -76,7 +157,13 @@ export type ProjectCopy = {
   mediaAlt?: Record<string, string>;
 };
 
-export type MediaView = MediaAsset & { alt: string };
+export type MediaView = MediaAsset & {
+  alt: string;
+  /** Gallery tab: the suite part's name, else the host */
+  group: string;
+  /** Localized page name ("Pricing") when the shot has a page key */
+  pageLabel?: string;
+};
 
 /** What the home-page card needs (no long-form fields, so it stays small over the wire). */
 export type ProjectCardView = {
@@ -90,7 +177,10 @@ export type ProjectCardView = {
   badge?: ProjectBadge;
   period: string;
   href: string;
-  media: MediaView[];
+  /** Best still for previews: a full-page desktop shot when there is one */
+  cover?: MediaView;
+  /** Distinct screens in the case-study gallery (device / theme / language variants count once) */
+  screenCount: number;
   parts?: { id: string; name: string }[];
 };
 
@@ -148,6 +238,33 @@ export type UiStrings = {
     hint: string;
     /** badge on video thumbnails / slides */
     video: string;
+    /** "{n} screens" */
+    count: string;
+    /** "Browse all {n} screens" — card link to the case-study gallery */
+    browse: string;
+    /** heading of the case-study gallery */
+    title: string;
+    desktop: string;
+    mobile: string;
+    light: string;
+    dark: string;
+    /** Labels of the page-language switch */
+    langEn: string;
+    langAr: string;
+    /** aria-labels of the switch groups */
+    deviceLabel: string;
+    themeLabel: string;
+    langLabel: string;
+    pagesLabel: string;
+    sitesLabel: string;
+    /** Button that opens the full page in a viewer */
+    expand: string;
+    close: string;
+    /** "Full page · scroll inside the frame" */
+    scrollHint: string;
+    /** "{site} — {page} ({device}, {theme})" alt text for shots without their own */
+    alt: string;
+    pages: Record<PageKey, string>;
   };
   caseStudy: {
     read: string;
@@ -184,6 +301,8 @@ export type SiteContent = {
     panelLead: string;
     panelCards: { title: string; detail: string }[];
     panelLink: string;
+    /** Facts row under the hero; `{n}` in a value is the number of case studies */
+    stats: { value: string; label: string }[];
   };
   about: {
     eyebrow: string;

@@ -31,9 +31,9 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
           window.location.assign(href + window.location.hash);
         }
       }}
-      className={`btn-icon glass-surface inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[var(--foreground)] sm:px-3.5 ${className}`}
+      className={`btn-icon inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-[var(--foreground)] ${className}`}
     >
-      <Languages className="h-4 w-4 text-[var(--accent)]" aria-hidden />
+      <Languages className="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden />
       {ui.switchLanguage}
     </a>
   );

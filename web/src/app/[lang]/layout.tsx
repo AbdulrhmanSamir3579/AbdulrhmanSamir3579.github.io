@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { geistMono, outfit, plexArabic } from "@/app/fonts";
+import { geistMono, geistSans, plexArabic } from "@/app/fonts";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { getContent } from "@/content";
@@ -49,7 +49,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
       dir={dir}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${outfit.variable} ${geistMono.variable} ${lang === "ar" ? plexArabic.variable : ""} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${lang === "ar" ? plexArabic.variable : ""} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col text-[var(--foreground)]">
         <ThemeProvider>
