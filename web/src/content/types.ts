@@ -156,7 +156,7 @@ export type MediaAsset = {
   fullPage?: boolean;
   /** ~800px-wide copy of a full-page desktop shot (cards, the gallery stage on small screens) */
   preview?: string;
-  /** Address shown in the gallery's browser bar ("local build" for local captures) */
+  /** Address shown in the gallery's browser bar (none for local builds and demo / dev hosts) */
   host?: string;
   thumb?: string;
 };

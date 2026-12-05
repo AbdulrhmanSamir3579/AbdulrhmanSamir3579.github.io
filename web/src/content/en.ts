@@ -161,7 +161,7 @@ export const en = {
       "Real products, most of them live. Employer code is private, so these are case studies with screenshots and links to the running apps.",
     earlierTitle: "Earlier work",
     earlierDescription:
-      "Case studies from previous roles, with screenshots and short videos from local builds and demo accounts.",
+      "Case studies from previous roles, with screenshots and short videos.",
   },
   contact: {
     kicker: "Contact",
@@ -343,7 +343,6 @@ export const en = {
         },
       ],
       outcome: "Designed and built end to end by me — architecture, data model, API and UI — plus the launch material: the rebrand, an Arabic sales brochure and competitor research.",
-      note: "Private product — screenshots are from a local build with seeded demo data.",
     },
     "etolv-tourism-erp": {
       title: "Tourism ERP — Trio Travel",
@@ -389,7 +388,7 @@ export const en = {
           ],
         },
       ],
-      outcome: "Promoted to senior. The portal and the accounting app are in production — the screenshots are from a demo account of the new portal, with staff names blurred.",
+      outcome: "Promoted to senior. The portal and the accounting app are in production.",
     },
     "film-sa-red-sea": {
       title: "Film SA & Red Sea",
@@ -418,7 +417,7 @@ export const en = {
           ],
         },
       ],
-      outcome: "Lead contributor on the Film SA admin, which runs the program's review and payout workflow. The Film SA screens and video are from the admin's static build before the API was connected, with its sample data; the Red Sea screens and video are from a local build of the frontend.",
+      outcome: "Lead contributor on the Film SA admin, which runs the program's review and payout workflow.",
     },
     "daem-spi-hwadi": {
       title: "DAEM & Hwadi",
@@ -453,7 +452,7 @@ export const en = {
           ],
         },
       ],
-      outcome: "Each platform started from patterns that already worked — charts, auth, uploads and tables — instead of a blank repository. The Hwadi screens and video are from a local build with its built-in sample data.",
+      outcome: "Each platform started from patterns that already worked — charts, auth, uploads and tables — instead of a blank repository.",
     },
     "trio-hr-module": {
       title: "Trio Travel HR module",
@@ -480,7 +479,7 @@ export const en = {
           ],
         },
       ],
-      outcome: "HR now builds and lints as its own library that other apps in the workspace can load, and the portal still ships the same static files. The screens are from the portal's demo account, with employee data blurred.",
+      outcome: "HR now builds and lints as its own library that other apps in the workspace can load, and the portal still ships the same static files.",
     },
     "momah-real-estate": {
       title: "MoMAH real-estate HBU",
@@ -499,7 +498,7 @@ export const en = {
           ],
         },
       ],
-      outcome: "The screens and video are from a local build of the frontend with its built-in sample data. The home, business-model and statutory-approval screens in the gallery were built by teammates.",
+      outcome: "The home, business-model and statutory-approval screens in the gallery were built by teammates.",
     },
   },
   ui: {

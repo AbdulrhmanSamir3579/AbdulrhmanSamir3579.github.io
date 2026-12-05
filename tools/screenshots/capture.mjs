@@ -605,10 +605,11 @@ function annotate(m) {
   return { ...m, ...(page ? { page } : {}), ...(lang ? { lang } : {}), ...(site ? { site } : {}) };
 }
 
-/** Address shown in the gallery's browser bar; local builds get a neutral label. */
+/** Address shown in the gallery's browser bar. Local builds and demo / dev hosts get none: the frame shows the work. */
+const HIDDEN_HOST = /^(localhost|127\.0\.0\.1)$|^(demo|dev)\./;
 const hostOf = (url) => {
   const { hostname } = new URL(url);
-  return /^(localhost|127\.0\.0\.1)$/.test(hostname) ? "local build" : hostname;
+  return HIDDEN_HOST.test(hostname) ? undefined : hostname;
 };
 
 // ── videos ─────────────────────────────────────────────────────────────────

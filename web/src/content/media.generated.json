@@ -856,7 +856,6 @@
       "scheme": "light",
       "part": "signals360",
       "thumb": "/portfolio/comply360/signals-home-desktop-light-thumb.webp",
-      "host": "dev.signals360.tech",
       "page": "home"
     },
     {
@@ -868,7 +867,6 @@
       "scheme": "light",
       "part": "signals360",
       "thumb": "/portfolio/comply360/signals-home-mobile-light-thumb.webp",
-      "host": "dev.signals360.tech",
       "page": "home"
     },
     {
@@ -880,7 +878,6 @@
       "scheme": "light",
       "part": "signals360",
       "thumb": "/portfolio/comply360/signals-why-egypt-desktop-light-thumb.webp",
-      "host": "dev.signals360.tech",
       "page": "why-egypt"
     },
     {
@@ -1422,7 +1419,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "schedule",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-schedule-desktop-light-thumb.webp"
     },
     {
@@ -1433,7 +1429,6 @@
       "device": "desktop",
       "scheme": "dark",
       "page": "schedule",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-schedule-desktop-dark-thumb.webp"
     },
     {
@@ -1444,7 +1439,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "exams",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-exams-desktop-light-thumb.webp"
     },
     {
@@ -1455,7 +1449,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "my-day",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-my-day-desktop-light-thumb.webp"
     },
     {
@@ -1466,7 +1459,6 @@
       "device": "mobile",
       "scheme": "light",
       "page": "my-day",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-my-day-mobile-light-thumb.webp"
     },
     {
@@ -1477,7 +1469,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "messages",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-messages-desktop-light-thumb.webp"
     },
     {
@@ -1488,7 +1479,6 @@
       "device": "desktop",
       "scheme": "dark",
       "page": "store",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-store-desktop-dark-thumb.webp"
     },
     {
@@ -1499,7 +1489,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "reports",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-reports-en-desktop-light-thumb.webp"
     },
     {
@@ -1510,7 +1499,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "dashboard",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-dashboard-desktop-light-thumb.webp"
     },
     {
@@ -1521,7 +1509,6 @@
       "device": "mobile",
       "scheme": "light",
       "page": "dashboard",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-dashboard-mobile-light-thumb.webp"
     },
     {
@@ -1532,7 +1519,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "students",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-students-desktop-light-thumb.webp"
     },
     {
@@ -1543,7 +1529,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "question-bank",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-question-bank-desktop-light-thumb.webp"
     },
     {
@@ -1554,7 +1539,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "honor-board",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-honor-board-desktop-light-thumb.webp"
     },
     {
@@ -1565,7 +1549,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "groups",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-groups-en-desktop-light-thumb.webp"
     },
     {
@@ -1576,7 +1559,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "public-page",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-public-page-desktop-light-thumb.webp"
     },
     {
@@ -1587,7 +1569,6 @@
       "device": "mobile",
       "scheme": "light",
       "page": "public-page",
-      "host": "local build",
       "thumb": "/portfolio/leen/leen-public-page-mobile-light-thumb.webp"
     }
   ],
@@ -1601,7 +1582,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "admin-home",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-home-desktop-light-thumb.webp"
     },
     {
@@ -1613,7 +1593,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "requests-in-progress",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-in-progress-desktop-light-thumb.webp"
     },
     {
@@ -1625,7 +1604,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "film-summary",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-film-summary-desktop-light-thumb.webp"
     },
     {
@@ -1637,7 +1615,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "application-review",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-application-review-desktop-light-thumb.webp"
     },
     {
@@ -1649,7 +1626,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "application-evaluation",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-evaluation-desktop-light-thumb.webp"
     },
     {
@@ -1661,7 +1637,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "incentive-awarding",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-incentive-awarding-desktop-light-thumb.webp"
     },
     {
@@ -1673,7 +1648,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "progress-reports",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-progress-reports-desktop-light-thumb.webp"
     },
     {
@@ -1685,7 +1659,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "progress-report",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-progress-report-desktop-light-thumb.webp"
     },
     {
@@ -1697,7 +1670,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "disbursement-documents",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-disbursement-documents-desktop-light-thumb.webp"
     },
     {
@@ -1709,7 +1681,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "rebate-evaluation",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-rebate-expenses-desktop-light-thumb.webp"
     },
     {
@@ -1721,7 +1692,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "rebate-payroll",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-rebate-payroll-desktop-light-thumb.webp"
     },
     {
@@ -1733,7 +1703,6 @@
       "scheme": "light",
       "site": "Film SA admin",
       "page": "sign-in",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-sign-in-desktop-light-thumb.webp"
     },
     {
@@ -1745,7 +1714,6 @@
       "scheme": "light",
       "site": "Red Sea Global",
       "page": "partnerships",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/rs-partnerships-desktop-light-thumb.webp"
     },
     {
@@ -1757,7 +1725,6 @@
       "scheme": "light",
       "site": "Red Sea Global",
       "page": "partner-details",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/rs-partner-details-desktop-light-thumb.webp"
     },
     {
@@ -1770,7 +1737,6 @@
       "device": "desktop",
       "scheme": "light",
       "site": "Film SA admin",
-      "host": "local build",
       "thumb": "/portfolio/film-sa-red-sea/fa-admin-tour-desktop-light-thumb.webp",
       "page": "tour"
     },
@@ -1784,7 +1750,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/film-sa-red-sea/rs-partnerships-tour-desktop-light-thumb.webp",
-      "host": "local build",
       "page": "tour",
       "site": "Red Sea Global"
     }
@@ -1798,7 +1763,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/daem-spi-hwadi/hw-group-ceo-desktop-light-thumb.webp",
-      "host": "local build",
       "page": "group-ceo"
     },
     {
@@ -1809,7 +1773,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/daem-spi-hwadi/hw-cfo-desktop-light-thumb.webp",
-      "host": "local build",
       "page": "cfo"
     },
     {
@@ -1820,7 +1783,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/daem-spi-hwadi/hw-cfo-balances-desktop-light-thumb.webp",
-      "host": "local build",
       "page": "cfo-balances"
     },
     {
@@ -1831,7 +1793,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/daem-spi-hwadi/hw-pmo-desktop-light-thumb.webp",
-      "host": "local build",
       "page": "pmo"
     },
     {
@@ -1842,7 +1803,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/daem-spi-hwadi/hw-executive-desktop-light-thumb.webp",
-      "host": "local build",
       "page": "executive"
     },
     {
@@ -1853,7 +1813,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/daem-spi-hwadi/hw-demographics-desktop-light-thumb.webp",
-      "host": "local build",
       "page": "demographics"
     },
     {
@@ -1866,7 +1825,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/daem-spi-hwadi/hw-dashboards-tour-desktop-light-thumb.webp",
-      "host": "local build",
       "page": "tour"
     }
   ],
@@ -2288,7 +2246,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/epath-erp/epath-home-desktop-light-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "dashboard",
       "lang": "ar"
     },
@@ -2300,7 +2257,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/epath-erp/epath-journals-desktop-light-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "journals",
       "lang": "ar"
     },
@@ -2312,7 +2268,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/epath-erp/epath-approval-desktop-light-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "approvals",
       "lang": "en"
     },
@@ -2324,7 +2279,6 @@
       "device": "desktop",
       "scheme": "dark",
       "thumb": "/portfolio/epath-erp/epath-trial-balance-desktop-dark-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "trial-balance",
       "lang": "ar"
     },
@@ -2336,7 +2290,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/epath-erp/epath-chart-of-accounts-desktop-light-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "chart-of-accounts",
       "lang": "en"
     },
@@ -2348,7 +2301,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/epath-erp/epath-purchase-orders-desktop-light-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "purchase-orders",
       "lang": "ar"
     },
@@ -2360,7 +2312,6 @@
       "device": "desktop",
       "scheme": "dark",
       "thumb": "/portfolio/epath-erp/epath-stock-movements-desktop-dark-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "stock-movements",
       "lang": "en"
     },
@@ -2372,7 +2323,6 @@
       "device": "desktop",
       "scheme": "dark",
       "thumb": "/portfolio/epath-erp/epath-dashboard-en-desktop-dark-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "dashboard",
       "lang": "en"
     },
@@ -2386,7 +2336,6 @@
       "page": "sign-in",
       "lang": "ar",
       "fullPage": true,
-      "host": "demo.skyapps.me",
       "thumb": "/portfolio/epath-erp/epath-sign-in-desktop-light-thumb.webp",
       "preview": "/portfolio/epath-erp/epath-sign-in-desktop-light-preview.webp"
     },
@@ -2400,7 +2349,6 @@
       "page": "sign-in",
       "lang": "ar",
       "fullPage": true,
-      "host": "demo.skyapps.me",
       "thumb": "/portfolio/epath-erp/epath-sign-in-desktop-dark-thumb.webp",
       "preview": "/portfolio/epath-erp/epath-sign-in-desktop-dark-preview.webp"
     },
@@ -2414,7 +2362,6 @@
       "page": "sign-in",
       "lang": "ar",
       "fullPage": true,
-      "host": "demo.skyapps.me",
       "thumb": "/portfolio/epath-erp/epath-sign-in-mobile-light-thumb.webp"
     },
     {
@@ -2427,7 +2374,6 @@
       "page": "sign-in",
       "lang": "ar",
       "fullPage": true,
-      "host": "demo.skyapps.me",
       "thumb": "/portfolio/epath-erp/epath-sign-in-mobile-dark-thumb.webp"
     },
     {
@@ -2440,7 +2386,6 @@
       "page": "sign-in",
       "lang": "en",
       "fullPage": true,
-      "host": "demo.skyapps.me",
       "thumb": "/portfolio/epath-erp/epath-sign-in-en-desktop-light-thumb.webp",
       "preview": "/portfolio/epath-erp/epath-sign-in-en-desktop-light-preview.webp"
     },
@@ -2454,7 +2399,6 @@
       "page": "sign-in",
       "lang": "en",
       "fullPage": true,
-      "host": "demo.skyapps.me",
       "thumb": "/portfolio/epath-erp/epath-sign-in-en-desktop-dark-thumb.webp",
       "preview": "/portfolio/epath-erp/epath-sign-in-en-desktop-dark-preview.webp"
     },
@@ -2468,7 +2412,6 @@
       "device": "desktop",
       "scheme": "light",
       "thumb": "/portfolio/epath-erp/epath-tour-desktop-light-thumb.webp",
-      "host": "demo.skyapps.me",
       "page": "tour"
     }
   ],
@@ -2481,7 +2424,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "land-prioritization",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-land-prioritization-desktop-light-thumb.webp"
     },
     {
@@ -2492,7 +2434,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "land-table",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-land-table-desktop-light-thumb.webp"
     },
     {
@@ -2503,7 +2444,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "financial-overview",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-financial-overview-desktop-light-thumb.webp"
     },
     {
@@ -2514,7 +2454,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "benchmark-gap-analysis",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-benchmark-desktop-light-thumb.webp"
     },
     {
@@ -2525,7 +2464,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "geospatial",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-geospatial-desktop-light-thumb.webp"
     },
     {
@@ -2536,7 +2474,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "home",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-home-desktop-light-thumb.webp"
     },
     {
@@ -2547,7 +2484,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "analysis-start",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-analysis-base-desktop-light-thumb.webp"
     },
     {
@@ -2558,7 +2494,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "business-model",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-business-model-desktop-light-thumb.webp"
     },
     {
@@ -2569,7 +2504,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "statutory-matrix",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-statutory-matrix-desktop-light-thumb.webp"
     },
     {
@@ -2580,7 +2514,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "extractor",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-extractor-desktop-light-thumb.webp"
     },
     {
@@ -2591,7 +2524,6 @@
       "device": "desktop",
       "scheme": "light",
       "page": "sign-in",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-sign-in-desktop-light-thumb.webp"
     },
     {
@@ -2603,7 +2535,6 @@
       "height": 800,
       "device": "desktop",
       "scheme": "light",
-      "host": "local build",
       "thumb": "/portfolio/momah-real-estate/mo-tour-desktop-light-thumb.webp",
       "page": "tour"
     }
