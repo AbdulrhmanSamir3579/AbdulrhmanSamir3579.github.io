@@ -7,6 +7,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -83,7 +84,27 @@ function Segmented<T extends string>({
   );
 }
 
-/** The shot inside its frame. Desktop frames scroll on md+; phones scroll at every size. */
+/** Width / height of the stage window on mouse and trackpad devices. */
+const STAGE_ASPECT = 16 / 10;
+const PHONE_ASPECT = 9 / 18.5;
+
+/**
+ * CSS vars for a full-page shot taller than the window: how far to glide and for how long
+ * (slower than the cards, so the page can be read on the way down). Undefined when it fits.
+ */
+function panVars(item: MediaView, aspect: number): CSSProperties | undefined {
+  if (!item.fullPage) return undefined;
+  const visible = 1 / aspect / (item.height / item.width);
+  if (visible >= 0.98) return undefined;
+  const screens = 1 / visible;
+  return {
+    "--stage-aspect": String(aspect),
+    "--shot-to": `${(-(1 - visible) * 100).toFixed(2)}%`,
+    "--shot-dur": `${Math.min(28, Math.max(4, screens * 1.8)).toFixed(1)}s`,
+  } as CSSProperties;
+}
+
+/** The shot inside its frame. Touch screens scroll inside it; mouse and trackpad pan full pages on hover. */
 function Stage({ item, onExpand, expandLabel }: { item: MediaView; onExpand: () => void; expandLabel: string }) {
   const { ui } = useLocale();
   const scroller = useRef<HTMLDivElement>(null);
@@ -141,6 +162,7 @@ function Stage({ item, onExpand, expandLabel }: { item: MediaView; onExpand: () 
   );
 
   if (item.device === "mobile") {
+    const phonePan = panVars(item, PHONE_ASPECT);
     return (
       <div className="relative flex justify-center">
         <PhoneFrame className="w-[min(300px,74vw)]">
@@ -148,9 +170,10 @@ function Stage({ item, onExpand, expandLabel }: { item: MediaView; onExpand: () 
             ref={scroller}
             tabIndex={item.fullPage ? 0 : -1}
             aria-label={item.fullPage ? ui.gallery.scrollHint : undefined}
-            className="frame-scroll max-h-[min(66vh,600px)] overflow-y-auto"
+            style={phonePan}
+            className={`frame-scroll max-h-[min(66vh,600px)] overflow-y-auto ${phonePan ? "stage-window group" : ""}`}
           >
-            {img}
+            {phonePan ? <div className="shot-pan">{img}</div> : img}
           </div>
         </PhoneFrame>
         {expand}
@@ -158,6 +181,9 @@ function Stage({ item, onExpand, expandLabel }: { item: MediaView; onExpand: () 
     );
   }
 
+  // Mouse / trackpad: a fixed window the full page glides through on hover or focus (globals.css `.stage-window`).
+  // Touch screens keep the scrollable frame.
+  const pan = panVars(item, STAGE_ASPECT);
   return (
     <div className="relative">
       <BrowserFrame host={item.host}>
@@ -165,9 +191,10 @@ function Stage({ item, onExpand, expandLabel }: { item: MediaView; onExpand: () 
           ref={scroller}
           tabIndex={item.fullPage ? 0 : -1}
           aria-label={item.fullPage ? ui.gallery.scrollHint : undefined}
-          className="frame-scroll max-h-[62vw] overflow-hidden md:max-h-[min(72vh,760px)] md:overflow-y-auto"
+          style={pan}
+          className={`frame-scroll max-h-[62vw] overflow-hidden md:max-h-[min(72vh,760px)] md:overflow-y-auto ${pan ? "stage-window group" : ""}`}
         >
-          {img}
+          {pan ? <div className="shot-pan">{img}</div> : img}
         </div>
       </BrowserFrame>
       {expand}
@@ -364,7 +391,10 @@ export function ProjectMediaGallery({ title, media }: { title: string; media: Me
         <p className="font-medium text-[var(--foreground)]">
           {page.label ?? item.alt}
           {item.fullPage ? (
-            <span className="ms-2 hidden text-xs font-normal text-[var(--muted)] md:inline">· {ui.gallery.scrollHint}</span>
+            <span className="ms-2 hidden text-xs font-normal text-[var(--muted)] md:inline">
+              · <span className="when-fine-pointer">{ui.gallery.panHint}</span>
+              <span className="when-touch">{ui.gallery.scrollHint}</span>
+            </span>
           ) : null}
         </p>
         <p dir="ltr" className="font-mono text-xs text-[var(--muted)]">

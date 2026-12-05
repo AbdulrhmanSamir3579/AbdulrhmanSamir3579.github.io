@@ -7,7 +7,7 @@ import { ExperienceSection } from "@/components/portfolio/experience-section";
 import { WorkSection } from "@/components/portfolio/work-section";
 import { ContactFooter } from "@/components/portfolio/contact-footer";
 import { JsonLd } from "@/components/seo/json-ld";
-import { getContent, getExperience, getHeroScreens, getProjectCards } from "@/content";
+import { getContent, getExperience, getHeroSlides, getProjectCards } from "@/content";
 import { isLocale } from "@/i18n/config";
 import { alternatesFor, personGraph } from "@/lib/seo";
 
@@ -28,7 +28,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <JsonLd data={personGraph(lang, c)} />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Hero hero={c.hero} name={c.person.name} screens={getHeroScreens(lang)} caseCount={cards.length} />
+        <Hero hero={c.hero} name={c.person.name} slides={getHeroSlides(lang)} caseCount={cards.length} />
         <WorkSection
           index="01"
           work={c.work}

@@ -60,12 +60,29 @@ ETOLV's new portal uses a demo account the same way (`ETOLV_DEMO_USER` / `ETOLV_
 "weak password" notice (never "Change password"), blur the staff names on the home chart, and never visit the
 customers or suppliers lists (personal data).
 
-Red Sea and Hwadi run locally from their repos (no backend needed for the captured pages):
+The accounting, reservations, Umrah and HR screens (`et-accounting`, `et-reservations`, `et-reservation-reports`,
+`et-umrah-trips`, `et-umrah-housing`, `hr-*`) blur every table cell and the housing tab's name fields with
+`ETOLV_PII_CSS`. Capture them, then check the sheet for any name or phone that slipped through before publishing:
+
+```bash
+read -rs ETOLV_DEMO_USER && export ETOLV_DEMO_USER
+read -rs ETOLV_DEMO_PASS && export ETOLV_DEMO_PASS
+node capture.mjs --only et-accounting,et-reservations,et-reservation-reports,et-umrah-trips,et-umrah-housing,trio-hr-module
+node capture.mjs --sheet
+node capture.mjs --publish --only et-accounting,et-reservations,et-reservation-reports,et-umrah-trips,et-umrah-housing,trio-hr-module
+```
+
+Red Sea, Hwadi, Momah and the Film SA admin run locally from their repos (static sample data, no backend):
 
 ```bash
 git clone https://github.com/AbdulrhmanSamir3579/red-sea-frontend && cd red-sea-frontend && npm ci && npx ng serve --port 4201
 git clone https://github.com/Next-devteam/hwadi_dashboard_front && cd hwadi_dashboard_front && npm ci && npx ng serve --port 4202
+git clone https://github.com/AbdulrhmanSamir3579/momah && cd momah && npm ci && npx ng serve --port 4203
 ```
+
+The Film SA admin is `Next-devteam/filmsa_admin_dashboard` at `99873942`, the last commit before the API services.
+Its `src/environments/` is gitignored: add `environment.ts` exporting `{ production: false, api: "" }`, then
+`npx ng serve --port 4204`.
 
 Leen is captured from a local seeded build: `cd ~/Personal/markaz && pnpm db:up && pnpm dev`, then
 `LEEN_DEMO_USER=… LEEN_DEMO_PASS=… node capture.mjs --only leen` with a seeded demo account.

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useScroll,
@@ -10,7 +11,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { ArrowDown, ArrowRight, FileDown } from "lucide-react";
+import { ArrowDown, ArrowRight, FileDown, Pause, Play } from "lucide-react";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { TechMarquee } from "@/components/portfolio/tech-marquee";
 import { BrowserFrame, PanningShot, PhoneFrame } from "@/components/portfolio/screen-frame";
@@ -27,7 +28,9 @@ import {
   viewport,
 } from "@/lib/motion-presets";
 
-type Screens = { main?: MediaView; side?: MediaView; phone?: MediaView };
+/** One project in the hero (from `getHeroSlides`). */
+type Slide = { key: string; label: string; href: string; main: MediaView; side?: MediaView; phone?: MediaView };
+type SlideStrings = SiteContent["hero"]["slides"];
 
 /** One layer of the screen stack: drifts with the pointer by `depth` px. */
 function Layer({
@@ -54,12 +57,42 @@ function Layer({
   );
 }
 
-function ScreenStack({ screens, reduce }: { screens: Screens; reduce: boolean }) {
+/** How long each project stays in the hero before the next one rotates in. */
+const SLIDE_MS = 7000;
+
+function ScreenStack({ slides, reduce, strings }: { slides: Slide[]; reduce: boolean; strings: SlideStrings }) {
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0);
   const py = useMotionValue(0);
   const x = useSpring(px, { stiffness: 80, damping: 20 });
   const y = useSpring(py, { stiffness: 80, damping: 20 });
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [changed, setChanged] = useState(false);
+
+  // Rotate unless motion is reduced, the visitor paused it, or the pointer is on the screens (so the hover pan can play).
+  const rotating = slides.length > 1 && !reduce && !paused && !hovering;
+  useEffect(() => {
+    if (!rotating) return;
+    const id = window.setInterval(() => {
+      if (document.hidden) return;
+      setChanged(true);
+      setIndex((i) => (i + 1) % slides.length);
+    }, SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [rotating, slides.length, index]);
+
+  // Warm the next slide's images so it doesn't fade in empty.
+  useEffect(() => {
+    const next = slides[(index + 1) % slides.length];
+    if (!next || next === slides[index]) return;
+    for (const m of [next.main, next.side, next.phone]) {
+      if (!m) continue;
+      const img = new Image();
+      img.src = m.preview ?? (m.type === "video" ? (m.poster ?? m.src) : m.src);
+    }
+  }, [index, slides]);
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     if (reduce || e.pointerType !== "mouse" || !ref.current) return;
@@ -70,54 +103,111 @@ function ScreenStack({ screens, reduce }: { screens: Screens; reduce: boolean })
   const onLeave = () => {
     px.set(0);
     py.set(0);
+    setHovering(false);
+  };
+  const show = (i: number) => {
+    setChanged(true);
+    setIndex(i);
   };
 
-  const { main, side, phone } = screens;
-  if (!main) return null;
+  const slide = slides[index];
+  if (!slide) return null;
+  const { main, side, phone } = slide;
 
   return (
-    <motion.div
-      ref={ref}
-      aria-hidden
-      onPointerMove={onMove}
-      onPointerLeave={onLeave}
-      variants={containerStagger(reduce, 0.14, 0.25)}
-      initial="hidden"
-      animate="show"
-      className="relative mx-auto aspect-[1.08] w-full max-w-[560px] lg:max-w-none"
-    >
-      <Layer x={x} y={y} depth={-10} reduce={reduce} className="group absolute end-0 top-0 w-[86%]">
-        <BrowserFrame host={main.host} compact>
-          <PanningShot media={main} aspect={16 / 10.5} mode="hover" eager sizes="(min-width: 1024px) 480px, 80vw" />
-        </BrowserFrame>
-      </Layer>
-      {side ? (
-        <Layer x={x} y={y} depth={16} reduce={reduce} className="absolute bottom-[6%] start-0 w-[58%]">
-          <BrowserFrame host={side.host} compact>
-            <PanningShot media={side} aspect={16 / 10} mode="none" eager sizes="(min-width: 1024px) 320px, 55vw" />
-          </BrowserFrame>
-        </Layer>
+    <div className="mx-auto w-full max-w-[560px] lg:max-w-none">
+      <div
+        ref={ref}
+        aria-hidden
+        onPointerMove={onMove}
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHovering(true)}
+        onPointerLeave={onLeave}
+        className="relative aspect-[1.08] w-full"
+      >
+        <AnimatePresence>
+          <motion.div
+            key={slide.key}
+            variants={containerStagger(reduce, 0.12, changed ? 0.05 : 0.25)}
+            initial="hidden"
+            animate="show"
+            exit={{ opacity: 0, transition: { duration: 0.4 } }}
+            className="absolute inset-0"
+          >
+            <Layer x={x} y={y} depth={-10} reduce={reduce} className="group absolute end-0 top-0 w-[86%]">
+              <BrowserFrame host={main.host} compact>
+                <PanningShot media={main} aspect={16 / 10.5} mode="hover" eager sizes="(min-width: 1024px) 480px, 80vw" />
+              </BrowserFrame>
+            </Layer>
+            {side ? (
+              <Layer x={x} y={y} depth={16} reduce={reduce} className="absolute bottom-[6%] start-0 w-[58%]">
+                <BrowserFrame host={side.host} compact>
+                  <PanningShot media={side} aspect={16 / 10} mode="none" eager sizes="(min-width: 1024px) 320px, 55vw" />
+                </BrowserFrame>
+              </Layer>
+            ) : null}
+            {phone ? (
+              <Layer x={x} y={y} depth={26} reduce={reduce} className="absolute bottom-0 end-[5%] w-[27%]">
+                <PhoneFrame>
+                  <PanningShot media={phone} aspect={9 / 19} mode="loop" eager sizes="160px" />
+                </PhoneFrame>
+              </Layer>
+            ) : null}
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {slides.length > 1 ? (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <div role="group" aria-label={strings.label} className="flex items-center">
+            {slides.map((s, i) => (
+              <button
+                key={s.key}
+                type="button"
+                onClick={() => show(i)}
+                aria-label={fill(strings.show, { name: s.label })}
+                aria-pressed={i === index}
+                className="group/dot inline-flex h-6 items-center px-1"
+              >
+                <span
+                  className={`block h-1.5 rounded-full transition-all duration-300 ${
+                    i === index
+                      ? "w-6 bg-[var(--accent)]"
+                      : "w-1.5 bg-[var(--border-strong)] group-hover/dot:bg-[var(--muted)]"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+          <Link href={slide.href} className="link-text-muted inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--foreground)]">
+            {slide.label}
+            <ArrowRight className="nudge h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden />
+          </Link>
+          {!reduce ? (
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? strings.play : strings.pause}
+              title={paused ? strings.play : strings.pause}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-[var(--border)] text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+            >
+              {paused ? <Play className="h-3 w-3" aria-hidden /> : <Pause className="h-3 w-3" aria-hidden />}
+            </button>
+          ) : null}
+        </div>
       ) : null}
-      {phone ? (
-        <Layer x={x} y={y} depth={26} reduce={reduce} className="absolute bottom-0 end-[5%] w-[27%]">
-          <PhoneFrame>
-            <PanningShot media={phone} aspect={9 / 19} mode="loop" eager sizes="160px" />
-          </PhoneFrame>
-        </Layer>
-      ) : null}
-    </motion.div>
+    </div>
   );
 }
 
 export function Hero({
   hero,
   name,
-  screens,
+  slides,
   caseCount,
 }: {
   hero: SiteContent["hero"];
   name: string;
-  screens: Screens;
+  slides: Slide[];
   caseCount: number;
 }) {
   const reduce = useReducedMotion();
@@ -225,7 +315,7 @@ export function Hero({
             </motion.dl>
           </motion.div>
 
-          <ScreenStack screens={screens} reduce={reduce} />
+          <ScreenStack slides={slides} reduce={reduce} strings={hero.slides} />
         </div>
 
         {/* What I focus on */}

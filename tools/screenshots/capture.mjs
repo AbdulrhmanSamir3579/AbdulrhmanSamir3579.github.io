@@ -540,6 +540,7 @@ async function capture() {
               device: g.device,
               scheme: g.scheme,
               ...(t.part ? { part: t.part } : {}),
+              ...(t.site ? { site: t.site } : {}),
               ...(t.page ? { page: t.page } : {}),
               ...(t.lang ? { lang: t.lang } : {}),
               ...(t.fullPage ? { fullPage: true } : {}),
@@ -593,14 +594,15 @@ function sortEntries(list) {
   return list;
 }
 
-/** Fill `page` / `lang` from targets.mjs on entries published before those fields existed. */
+/** Fill `page` / `lang` / `site` from targets.mjs on entries published before those fields existed. */
 function annotate(m) {
   const t = order.has(baseId(m.id))
     ? [...targets, ...videos].find((x) => x.id === baseId(m.id))
     : undefined;
   const page = m.page ?? t?.page ?? (m.type === "video" ? "tour" : undefined);
   const lang = m.lang ?? t?.lang;
-  return { ...m, ...(page ? { page } : {}), ...(lang ? { lang } : {}) };
+  const site = m.site ?? t?.site;
+  return { ...m, ...(page ? { page } : {}), ...(lang ? { lang } : {}), ...(site ? { site } : {}) };
 }
 
 /** Address shown in the gallery's browser bar; local builds get a neutral label. */
@@ -732,6 +734,7 @@ async function recordOne(browser, v, manifest, rawDir) {
     device: "desktop",
     scheme,
     ...(v.part ? { part: v.part } : {}),
+    ...(v.site ? { site: v.site } : {}),
     host: hostOf(v.url),
     thumb: `/portfolio/${v.slug}/${id}-thumb.webp`,
   };

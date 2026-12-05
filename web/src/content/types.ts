@@ -10,7 +10,9 @@ export type ProjectSlug =
   | "leen"
   | "etolv-tourism-erp"
   | "film-sa-red-sea"
-  | "daem-spi-hwadi";
+  | "daem-spi-hwadi"
+  | "trio-hr-module"
+  | "momah-real-estate";
 
 export type OrgKey = "expanders360" | "next" | "etolv" | "skyapps" | "personal";
 export type ExperienceId = "expanders360" | "next" | "etolv";
@@ -91,6 +93,45 @@ export type PageKey =
   | "crm"
   | "jirans"
   | "clients"
+  | "product-menu"
+  | "solutions-menu"
+  | "products"
+  | "why-360"
+  | "ecosystem"
+  | "exams"
+  | "my-day"
+  | "messages"
+  | "store"
+  | "reports"
+  | "admin-home"
+  | "requests-in-progress"
+  | "film-summary"
+  | "application-review"
+  | "application-evaluation"
+  | "incentive-awarding"
+  | "progress-reports"
+  | "progress-report"
+  | "disbursement-documents"
+  | "rebate-evaluation"
+  | "rebate-payroll"
+  | "land-prioritization"
+  | "land-table"
+  | "financial-overview"
+  | "benchmark-gap-analysis"
+  | "geospatial"
+  | "analysis-start"
+  | "business-model"
+  | "statutory-matrix"
+  | "extractor"
+  | "accounting"
+  | "reservations"
+  | "reservation-reports"
+  | "umrah-trips"
+  | "umrah-housing"
+  | "attendance-details"
+  | "attendance"
+  | "vacations-report"
+  | "excuse-hours"
   | "tour";
 
 export type MediaAsset = {
@@ -105,6 +146,8 @@ export type MediaAsset = {
   scheme: "light" | "dark";
   /** Comply360 suite: which part the shot belongs to */
   part?: string;
+  /** Gallery tab for projects that show more than one product without suite parts ("Film SA admin") */
+  site?: string;
   /** Which page of the site; every device / theme / language variant of a page shares it */
   page?: string;
   /** Language of the captured page, when the site has both */
@@ -262,6 +305,8 @@ export type UiStrings = {
     close: string;
     /** "Full page · scroll inside the frame" */
     scrollHint: string;
+    /** Caption next to a full-page shot on wide screens, where hovering pans it */
+    panHint: string;
     /** "{site} — {page} ({device}, {theme})" alt text for shots without their own */
     alt: string;
     pages: Record<PageKey, string>;
@@ -303,6 +348,8 @@ export type SiteContent = {
     panelLink: string;
     /** Facts row under the hero; `{n}` in a value is the number of case studies */
     stats: { value: string; label: string }[];
+    /** Controls of the rotating screens: group label, "Show {name}", pause / play */
+    slides: { label: string; show: string; pause: string; play: string };
   };
   about: {
     eyebrow: string;

@@ -224,6 +224,28 @@ footer[id] {
   }
 }
 
+/* Gallery stage: a fixed window on mouse / trackpad devices, so full pages pan on hover or focus instead of
+   scrolling. Unlayered, so it wins over the frame's Tailwind max-height and overflow. Touch keeps scrolling. */
+.when-fine-pointer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage-window {
+    aspect-ratio: var(--stage-aspect, 1.6);
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .when-fine-pointer {
+    display: inline;
+  }
+
+  .when-touch {
+    display: none;
+  }
+}
+
 @keyframes shot-loop {
   0%,
   10% {
