@@ -24,11 +24,11 @@ function BrandGlyph({ slug, name, darkColor }: { slug: string; name: string; dar
     <img
       src={src}
       alt=""
-      width={24}
-      height={24}
+      width={20}
+      height={20}
       loading="lazy"
       decoding="async"
-      className={`h-6 w-6 shrink-0 object-contain opacity-90 dark:opacity-95 ${className}`}
+      className={`h-5 w-5 shrink-0 object-contain opacity-90 dark:opacity-95 ${className}`}
       onError={onErr}
     />
   );
@@ -45,7 +45,7 @@ function BrandGlyph({ slug, name, darkColor }: { slug: string; name: string; dar
 
 function MarqueeChip({ item }: { item: TechBrand }) {
   return (
-    <div className="glass-surface flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--card-border)] py-2 ps-2.5 pe-4 text-sm font-medium text-[var(--foreground)] shadow-sm">
+    <div className="flex shrink-0 items-center gap-2.5 rounded-full border border-[var(--border)] bg-[var(--surface)] py-1.5 pe-4 ps-2 text-sm font-medium text-[var(--foreground)]">
       <BrandGlyph slug={item.iconSlug} name={item.name} darkColor={item.darkColor} />
       <span>{item.name}</span>
     </div>

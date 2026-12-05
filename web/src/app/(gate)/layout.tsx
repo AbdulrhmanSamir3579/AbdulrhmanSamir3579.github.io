@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/i18n/config";
-import { outfit } from "@/app/fonts";
+import { geistSans } from "@/app/fonts";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ const pickLanguage = `(function(){var l='en';try{var s=localStorage.getItem('lan
 
 export default function GateLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: pickLanguage }} />
         <noscript>

@@ -5,12 +5,14 @@ import { useTheme } from "next-themes";
 import { useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { useLocale } from "@/i18n/locale-provider";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const subscribeNoop = () => () => {};
 
 export function ThemeToggle() {
   const { ui } = useLocale();
   const { theme, setTheme, resolvedTheme } = useTheme();
+  const reduce = useReducedMotion();
   // false during SSR/static HTML, true once hydrated — avoids a theme-icon mismatch
   const mounted = useSyncExternalStore(
     subscribeNoop,
@@ -20,7 +22,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <span className="glass-surface inline-flex h-10 w-10 items-center justify-center rounded-full" />
+      <span className="btn-icon inline-flex h-9 w-9 items-center justify-center rounded-full" />
     );
   }
 
@@ -31,19 +33,19 @@ export function ThemeToggle() {
       type="button"
       aria-label={isDark ? ui.themeToLight : ui.themeToDark}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="btn-icon glass-surface inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--foreground)]"
+      className="btn-icon inline-flex h-9 w-9 items-center justify-center rounded-full text-[var(--foreground)]"
     >
       <motion.span
         key={theme}
-        initial={{ rotate: -90, opacity: 0 }}
+        initial={reduce ? false : { rotate: -90, opacity: 0 }}
         animate={{ rotate: 0, opacity: 1 }}
         transition={{ type: "spring", stiffness: 260, damping: 20 }}
         className="inline-flex"
       >
         {isDark ? (
-          <Sun className="h-5 w-5 text-amber-300" />
+          <Sun className="h-4 w-4 text-amber-300" aria-hidden />
         ) : (
-          <Moon className="h-5 w-5 text-slate-700" />
+          <Moon className="h-4 w-4 text-slate-700" aria-hidden />
         )}
       </motion.span>
     </motion.button>

@@ -89,6 +89,16 @@ export const projectMeta: ProjectMeta[] = [
     ],
   },
   {
+    slug: "trio-hr-module",
+    kind: "earlier",
+    orgKey: "etolv",
+    // HR features Sep 2024 – Jun 2025; the Nx split merged to production on 2 Dec 2026.
+    start: "2024-09",
+    end: "2026-12",
+    stack: ["Angular 18", "Nx 21", "ESLint module boundaries", "PrimeNG", "RxJS"],
+    links: [],
+  },
+  {
     slug: "film-sa-red-sea",
     kind: "earlier",
     orgKey: "next",
@@ -104,6 +114,15 @@ export const projectMeta: ProjectMeta[] = [
     start: "2024-08",
     end: "2025-12",
     stack: ["Angular 18–19", "SSR", "Chart.js", "ECharts", "NgRx", "globe.gl"],
+    links: [],
+  },
+  {
+    slug: "momah-real-estate",
+    kind: "earlier",
+    orgKey: "next",
+    start: "2025-05",
+    end: "2025-06",
+    stack: ["Angular 20", "Signals", "ECharts", "Google Maps", "Angular Animations", "SCSS"],
     links: [],
   },
 ];

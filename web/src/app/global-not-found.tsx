@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { outfit, plexArabic } from "@/app/fonts";
+import { geistSans, plexArabic } from "@/app/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 /** Unmatched URLs across both root layouts → out/404.html. Bilingual, no JS needed. */
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${outfit.variable} ${plexArabic.variable} dark h-full antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${plexArabic.variable} dark h-full antialiased`}>
       <body className="min-h-full flex flex-col items-center justify-center gap-8 px-4 py-24 text-center text-[var(--foreground)]">
         <p className="font-display text-7xl font-semibold text-[var(--accent)]">404</p>
         <div className="space-y-2">

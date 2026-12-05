@@ -5,76 +5,46 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 import type { ProjectCardView, SiteContent } from "@/content/types";
 import { ProjectCard } from "@/components/portfolio/project-card";
 import { EarlierWorkList } from "@/components/portfolio/earlier-work-list";
-import {
-  containerStagger,
-  itemBlurUp,
-  viewport,
-} from "@/lib/motion-presets";
-import { useScrollSectionMotion } from "@/lib/use-scroll-section";
+import { SectionHeading } from "@/components/portfolio/section-heading";
+import { itemBlurUp, viewport } from "@/lib/motion-presets";
 
 type Props = {
+  index: string;
   work: SiteContent["work"];
   featured: ProjectCardView[];
   earlier: ProjectCardView[];
 };
 
-export function WorkSection({ work, featured, earlier }: Props) {
+export function WorkSection({ index, work, featured, earlier }: Props) {
   const reduce = useReducedMotion();
-  const { ref, motionStyle } = useScrollSectionMotion();
 
   return (
-    <section
-      ref={ref}
-      id="work"
-      className="border-b border-[var(--card-border)] py-20 md:py-28"
-    >
-      <motion.div style={motionStyle} className="will-change-transform">
+    <section id="work" aria-labelledby="work-title" className="border-t border-[var(--border)] py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <motion.div
-          variants={containerStagger(!!reduce, 0.11, 0)}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewport}
-          className="max-w-2xl"
-        >
-          <motion.p
-            variants={itemBlurUp(!!reduce)}
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]"
-          >
-            {work.kicker}
-          </motion.p>
-          <motion.h2
-            variants={itemBlurUp(!!reduce)}
-            className="mt-4 font-display text-3xl font-semibold tracking-tight md:text-4xl rtl:leading-snug"
-          >
-            {work.title}
-          </motion.h2>
-          <motion.p variants={itemBlurUp(!!reduce)} className="mt-4 text-[var(--muted)] md:text-lg">
-            {work.description}
-          </motion.p>
-        </motion.div>
+        <SectionHeading id="work-title" index={index} kicker={work.kicker} title={work.title} description={work.description} />
 
-        <motion.div
-          variants={containerStagger(!!reduce, 0.15, 0.06)}
-          initial="hidden"
-          whileInView="show"
-          viewport={viewport}
-          className="mt-14 grid gap-8 md:grid-cols-2"
-        >
+        <div className="mt-16 space-y-24 md:mt-20 md:space-y-32">
           {featured.map((p, i) => (
-            <ProjectCard key={p.slug} project={p} wide={i === 0} />
+            <ProjectCard key={p.slug} project={p} index={i} />
           ))}
-        </motion.div>
+        </div>
 
         {earlier.length ? (
-          <div className="mt-20">
-            <h3 className="font-display text-2xl font-semibold tracking-tight">{work.earlierTitle}</h3>
-            <p className="mt-2 max-w-2xl text-[var(--muted)]">{work.earlierDescription}</p>
+          <div className="mt-28 border-t border-[var(--border)] pt-16 md:mt-36">
+            <motion.div
+              variants={itemBlurUp(reduce)}
+              initial="hidden"
+              whileInView="show"
+              viewport={viewport}
+              className="max-w-2xl"
+            >
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.02em] md:text-3xl">{work.earlierTitle}</h3>
+              <p className="mt-3 text-[var(--muted)]">{work.earlierDescription}</p>
+            </motion.div>
             <EarlierWorkList projects={earlier} />
           </div>
         ) : null}
       </div>
-      </motion.div>
     </section>
   );
 }

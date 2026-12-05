@@ -3,91 +3,103 @@
 /* next-themes toggles a `.dark` class; without this, `dark:` utilities follow the OS setting instead */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* -------------------------------------------------------------------------- */
+/* Tokens: one accent on a calm neutral base                                   */
+/* -------------------------------------------------------------------------- */
+
 :root {
-  --background: #f6f4f1;
-  --foreground: #121418;
-  --muted: #5c616b;
-  --card: #ffffff;
-  --card-border: rgba(18, 20, 24, 0.08);
+  --background: #f6f6f3;
+  --surface: #ffffff;
+  --surface-2: #efefeb;
+  --foreground: #0d0f12;
+  --muted: #565c66;
+  --subtle: #676d77;
+  --border: rgba(13, 15, 18, 0.09);
+  --border-strong: rgba(13, 15, 18, 0.16);
   --accent: #0f766e;
-  --accent-hover: #0d5c56;
-  --accent-soft: rgba(15, 118, 110, 0.12);
-  --glow: rgba(15, 118, 110, 0.22);
-  --violet: #6d28d9;
-  --violet-soft: rgba(109, 40, 217, 0.12);
-  --grid-line: rgba(18, 20, 24, 0.06);
+  --accent-hover: #115e59;
+  --accent-soft: rgba(15, 118, 110, 0.1);
+  --accent-contrast: #ffffff;
+  --glow: rgba(15, 118, 110, 0.18);
+  --shadow-sm: 0 1px 2px rgba(13, 15, 18, 0.05), 0 1px 1px rgba(13, 15, 18, 0.03);
+  --shadow-md: 0 12px 32px -14px rgba(13, 15, 18, 0.18), 0 2px 6px rgba(13, 15, 18, 0.04);
+  --shadow-lg: 0 40px 80px -32px rgba(13, 15, 18, 0.35), 0 12px 24px -12px rgba(13, 15, 18, 0.12);
+  --header-bg: rgba(246, 246, 243, 0.72);
   --radius-bento: 1.25rem;
-  --glass-bg: rgba(255, 255, 255, 0.42);
-  --glass-bg-hover: rgba(255, 255, 255, 0.55);
-  --glass-edge: rgba(255, 255, 255, 0.65);
-  --glass-inset: rgba(255, 255, 255, 0.35);
-  --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.07), 0 2px 8px rgba(15, 23, 42, 0.04);
-  --font-body: var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-geist-sans), system-ui, sans-serif;
+
+  /* Older names still used by a few small components */
+  --card: var(--surface);
+  --card-border: var(--border);
 }
 
-/* Arabic: IBM Plex Sans Arabic first, Outfit for Latin runs inside Arabic text */
+/* Arabic: IBM Plex Sans Arabic first, Geist for Latin runs inside Arabic text */
 :root:lang(ar) {
-  --font-body: var(--font-arabic), var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-arabic), var(--font-geist-sans), system-ui, sans-serif;
 }
 
 .dark {
-  --background: #07080c;
-  --foreground: #eef0f4;
-  --muted: #9aa3b2;
-  --card: #10131a;
-  --card-border: rgba(238, 240, 244, 0.08);
+  --background: #0a0b0d;
+  --surface: #111317;
+  --surface-2: #171a1f;
+  --foreground: #ececee;
+  --muted: #9ba1ab;
+  --subtle: #80868f;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
   --accent: #2dd4bf;
   --accent-hover: #5eead4;
   --accent-soft: rgba(45, 212, 191, 0.12);
-  --glow: rgba(45, 212, 191, 0.18);
-  --violet: #a78bfa;
-  --violet-soft: rgba(167, 139, 250, 0.14);
-  --grid-line: rgba(238, 240, 244, 0.06);
-  --glass-bg: rgba(18, 22, 30, 0.52);
-  --glass-bg-hover: rgba(24, 30, 42, 0.62);
-  --glass-edge: rgba(255, 255, 255, 0.14);
-  --glass-inset: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 12px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --accent-contrast: #05201d;
+  --glow: rgba(45, 212, 191, 0.16);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 16px 40px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --shadow-lg: 0 48px 96px -36px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --header-bg: rgba(10, 11, 13, 0.7);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
-  --color-card: var(--card);
-  --color-card-border: var(--card-border);
+  --color-subtle: var(--subtle);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-card: var(--surface);
+  --color-card-border: var(--border);
   --font-sans: var(--font-body);
   --font-display: var(--font-body);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Base                                                                        */
+/* -------------------------------------------------------------------------- */
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   color: var(--foreground);
   font-family: var(--font-body);
   background-color: var(--background);
-  background-image:
-    radial-gradient(
-      ellipse 130% 80% at 0% -35%,
-      color-mix(in srgb, var(--accent) 16%, transparent),
-      transparent 52%
-    ),
-    radial-gradient(
-      ellipse 100% 70% at 100% -15%,
-      color-mix(in srgb, var(--violet) 14%, transparent),
-      transparent 50%
-    ),
-    radial-gradient(
-      ellipse 80% 50% at 50% 120%,
-      color-mix(in srgb, var(--accent) 8%, transparent),
-      transparent 55%
-    );
-  background-attachment: fixed;
-  background-repeat: no-repeat;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 /* Letter-spacing breaks Arabic joining; unlayered so it beats Tailwind's utilities layer */
@@ -101,122 +113,78 @@ footer[id] {
   scroll-margin-top: 5.5rem;
 }
 
-/* Frosted surfaces — unprefixed backdrop-filter must come last: the minifier keeps only the last of the pair */
+/* One visible focus style for every interactive element */
+:where(a, button, [role="button"], [tabindex]:not([tabindex="-1"]), summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Surfaces                                                                    */
+/* -------------------------------------------------------------------------- */
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.surface-muted {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+/* Header and small floating controls */
 .glass-surface {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(20px) saturate(175%);
-  backdrop-filter: blur(20px) saturate(175%);
-  border: 1px solid var(--glass-edge);
-  box-shadow:
-    var(--glass-shadow),
-    inset 0 1px 0 0 var(--glass-inset);
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--border);
 }
 
 .glass-surface-strong {
-  background: var(--glass-bg-hover);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
-  backdrop-filter: blur(28px) saturate(190%);
-  border: 1px solid var(--glass-edge);
-  box-shadow:
-    var(--glass-shadow),
-    inset 0 1px 0 0 var(--glass-inset);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
 }
 
-.pointer-glow-ring {
-  mix-blend-mode: multiply;
+/* Lift on hover for whole-card links */
+.card-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
 }
 
-.dark .pointer-glow-ring {
-  mix-blend-mode: plus-lighter;
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
 }
 
-/* Cards: glass + soft-lightSheen (blend lives on ::before) */
-.glass-card {
-  position: relative;
-  isolation: isolate;
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  backdrop-filter: blur(18px) saturate(165%);
-  border: 1px solid var(--glass-edge);
-  box-shadow:
-    var(--glass-shadow),
-    inset 0 1px 0 0 var(--glass-inset);
+@media (prefers-reduced-motion: reduce) {
+  .card-lift,
+  .card-lift:hover {
+    transform: none;
+  }
 }
 
-.glass-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(
-    128deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    transparent 38%,
-    transparent 58%,
-    rgba(255, 255, 255, 0.07) 100%
-  );
-  mix-blend-mode: soft-light;
-  opacity: 0.85;
-}
-
-.dark .glass-card::before {
-  background: linear-gradient(
-    128deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    transparent 42%,
-    color-mix(in srgb, var(--violet) 18%, transparent) 100%
-  );
-  mix-blend-mode: plus-lighter;
-  opacity: 0.65;
-}
-
-/* Hero decorative blending */
-.bg-grid-faint {
+/* Faint grid behind the hero, fading out from the centre */
+.bg-grid {
   background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mix-blend-mode: multiply;
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
 }
 
-.dark .bg-grid-faint {
-  mix-blend-mode: plus-lighter;
-}
-
-.mesh-hero {
+.bg-glow {
   background:
-    radial-gradient(ellipse 80% 60% at 20% 20%, var(--glow), transparent 55%),
-    radial-gradient(ellipse 60% 50% at 85% 10%, var(--violet-soft), transparent 50%),
-    radial-gradient(ellipse 70% 80% at 50% 100%, var(--accent-soft), transparent 55%);
-  mix-blend-mode: multiply;
-}
-
-.dark .mesh-hero {
-  mix-blend-mode: plus-lighter;
-}
-
-.hero-orb {
-  mix-blend-mode: multiply;
-}
-
-.dark .hero-orb {
-  mix-blend-mode: plus-lighter;
-}
-
-@keyframes float-soft {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.animate-float-soft {
-  animation: float-soft 7s ease-in-out infinite;
+    radial-gradient(ellipse 50% 40% at 75% 20%, var(--glow), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 10% 0%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
 }
 
 .no-scrollbar {
@@ -228,90 +196,181 @@ footer[id] {
   display: none;
 }
 
+/* Thin scrollbar inside screenshot frames */
+.frame-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--foreground) 25%, transparent) transparent;
+  overscroll-behavior: contain;
+}
+
 /* -------------------------------------------------------------------------- */
-/* Click targets: opt-in hovers (use on links/buttons only; plain text stays   */
-/* flat — no pointer-glow wrapper needed). Hover is gated for precision pointers */
+/* Screenshots that scroll                                                     */
+/* `--shot-to` (a negative %) and `--shot-dur` are set inline from the image   */
+/* size, so the whole page glides past inside a fixed frame.                   */
+/* -------------------------------------------------------------------------- */
+
+.shot-pan {
+  transform: translateY(0);
+  transition: transform var(--shot-back, 0.9s) cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .shot-pan,
+  .group:focus-visible .shot-pan {
+    transform: translateY(var(--shot-to, 0%));
+    transition-duration: var(--shot-dur, 6s);
+    transition-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+}
+
+/* Gallery stage: a fixed window on mouse / trackpad devices, so full pages pan on hover or focus instead of
+   scrolling. Unlayered, so it wins over the frame's Tailwind max-height and overflow. Touch keeps scrolling. */
+.when-fine-pointer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stage-window {
+    aspect-ratio: var(--stage-aspect, 1.6);
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .when-fine-pointer {
+    display: inline;
+  }
+
+  .when-touch {
+    display: none;
+  }
+}
+
+@keyframes shot-loop {
+  0%,
+  10% {
+    transform: translateY(0);
+  }
+  45%,
+  55% {
+    transform: translateY(var(--shot-to, 0%));
+  }
+  90%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.shot-loop {
+  animation: shot-loop var(--shot-dur, 18s) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-pan,
+  .group:hover .shot-pan,
+  .group:focus-visible .shot-pan {
+    transform: none;
+    transition: none;
+  }
+
+  .shot-loop {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Click targets. Hover is gated for precision pointers.                       */
 /* -------------------------------------------------------------------------- */
 
 .btn-primary {
+  background: var(--foreground);
+  color: var(--background);
   transition:
     background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    color 0.2s ease,
+    box-shadow 0.25s ease,
     transform 0.12s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
-    background-color: var(--accent-hover);
-    box-shadow:
-      0 0 44px -12px var(--glow),
-      0 4px 14px -6px color-mix(in srgb, var(--foreground) 18%, transparent);
+    background: color-mix(in srgb, var(--foreground) 86%, var(--accent));
+    box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--foreground) 55%, transparent);
   }
 }
 
-.btn-primary:active {
-  transform: scale(0.98);
+.btn-accent {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.12s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-accent:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 10px 34px -12px var(--accent);
+  }
 }
 
 .btn-secondary {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--foreground);
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    box-shadow 0.2s ease,
     transform 0.12s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-secondary:hover {
-    background: var(--glass-bg-hover);
-    border-color: color-mix(in srgb, var(--accent) 42%, var(--glass-edge));
-    box-shadow:
-      var(--glass-shadow),
-      inset 0 1px 0 0 var(--glass-inset),
-      0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
+    border-color: color-mix(in srgb, var(--foreground) 35%, transparent);
+    background: var(--surface-2);
   }
 }
 
-.btn-secondary:active {
-  transform: scale(0.98);
-}
-
 .btn-icon {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.12s ease,
-    color 0.2s ease;
+    transform 0.12s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .btn-icon:hover {
-    background: var(--glass-bg-hover);
-    border-color: color-mix(in srgb, var(--accent) 35%, var(--glass-edge));
-    box-shadow:
-      var(--glass-shadow),
-      0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
-      inset 0 1px 0 0 var(--glass-inset);
+    background: var(--surface-2);
+    border-color: var(--border-strong);
   }
 }
 
+.btn-primary:active,
+.btn-accent:active,
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
 .btn-icon:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 .link-text {
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1px;
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .link-text:hover {
     color: var(--accent);
-    text-decoration-color: color-mix(in srgb, var(--accent) 75%, transparent);
+    text-decoration-color: currentColor;
   }
 }
 
@@ -332,72 +391,41 @@ footer[id] {
 @media (hover: hover) and (pointer: fine) {
   .link-nav-muted:hover {
     color: var(--foreground);
-    background-color: color-mix(in srgb, var(--foreground) 6%, transparent);
   }
 }
 
-.btn-primary:focus-visible,
-.btn-secondary:focus-visible,
-.btn-icon:focus-visible,
-.btn-gallery-arrow:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.link-text:focus-visible,
-.link-text-muted:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 0.2em;
-}
-
-/* Carousel controls sit on photo/video — separate from glass btn-icon */
-.btn-gallery-arrow {
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.12s ease;
+/* Arrow that nudges forward when its link or card is hovered (direction-aware) */
+.nudge {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-gallery-arrow:hover {
-    background: color-mix(in srgb, #fff 48%, transparent);
-    border-color: color-mix(in srgb, #fff 62%, transparent);
+  .group:hover .nudge,
+  a:hover > .nudge {
+    transform: translateX(3px);
   }
 
-  .dark .btn-gallery-arrow:hover {
-    background: color-mix(in srgb, #000 52%, transparent);
-    border-color: color-mix(in srgb, #fff 35%, transparent);
-  }
-}
-
-.btn-gallery-arrow:active {
-  transform: scale(0.95);
-}
-
-.btn-gallery-thumb {
-  transition: opacity 0.2s ease, transform 0.12s ease;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-gallery-thumb:hover {
-    opacity: 1;
+  /* RTL arrows are already flipped with the `scale` property (rtl:-scale-x-100), so only the offset changes */
+  [dir="rtl"] .group:hover .nudge,
+  [dir="rtl"] a:hover > .nudge {
+    transform: translateX(-3px);
   }
 }
 
-.btn-gallery-thumb:active {
-  transform: scale(0.97);
+@media (prefers-reduced-motion: reduce) {
+  .nudge,
+  .group:hover .nudge,
+  a:hover > .nudge {
+    transition: none;
+  }
 }
 
-/* Hero tech stack marquee (logos via Simple Icons CDN) */
+/* -------------------------------------------------------------------------- */
+/* Tech stack marquee (logos via Simple Icons CDN)                             */
+/* -------------------------------------------------------------------------- */
+
 .tech-marquee__mask {
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 10%,
-    #000 90%,
-    transparent
-  );
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 @keyframes tech-marquee {
@@ -410,12 +438,23 @@ footer[id] {
 }
 
 .tech-marquee__track {
-  animation: tech-marquee 52s linear infinite;
+  animation: tech-marquee 60s linear infinite;
   will-change: transform;
+}
+
+@media (hover: hover) {
+  .tech-marquee:hover .tech-marquee__track {
+    animation-play-state: paused;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tech-marquee__track {
     animation: none;
   }
+}
+
+/* Inverted panels (foreground-coloured): focus rings switch to the background colour to stay visible */
+.inverted :focus-visible {
+  outline-color: var(--background);
 }

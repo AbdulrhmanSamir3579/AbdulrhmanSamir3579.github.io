@@ -1,10 +1,12 @@
-import { Geist_Mono, IBM_Plex_Sans_Arabic, Outfit } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 
-export const outfit = Outfit({
-  variable: "--font-outfit",
+/** Latin text and display type. */
+export const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
+/** Labels, indexes and numbers. */
 export const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
